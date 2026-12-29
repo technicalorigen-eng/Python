@@ -1,5 +1,14 @@
 
-import oracledb
+try:
+    import oracledb
+except ImportError as error:
+    print("Unable to load python-oracledb:", error)
+    print(
+        "Windows Application Control is blocking a required python-oracledb "
+        "native DLL. Allow the package DLL or run Python from an approved "
+        "location, then try again."
+    )
+    raise SystemExit(1)
 
 # ==================================================
 # DATABASE CONNECTIVITY USING PYTHON
@@ -18,8 +27,8 @@ try:
     # Database configuration
     connection = oracledb.connect(
         user="datauser",
-            password="datauser",
-            dsn="localhost:1521/XEPDB1"
+        password="datauser",
+        dsn="localhost:1521/XEPDB1"
     )
 
     print("Oracle Database Connected Successfully!")
