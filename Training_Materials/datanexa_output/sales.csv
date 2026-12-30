@@ -1,4 +1,0 @@
-order_id,customer_email,product,quantity
-1,amit@example.com,Laptop,1
-2,neha@example.com,Mouse,2
-3,not-an-email,Keyboard,1
